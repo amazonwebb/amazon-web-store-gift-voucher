@@ -1,0 +1,284 @@
+/* ---------------------------
+   Amazon Prime Blue • Premium
+   style.css
+   --------------------------- */
+
+/* Base */
+:root {
+    --prime-deep: #061228;
+    --prime-mid: #102743;
+    --prime-glow: #00a8e1;
+    --accent: #ff9900;
+    --muted: #9fb0c8;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --glass: rgba(255, 255, 255, 0.04);
+    --radius: 18px;
+    --shadow: 0 20px 50px rgba(2, 10, 26, 0.6);
+    --max-w: 420px;
+    --glass-blur: 14px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: "Amazon Ember", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--prime-deep);
+    color: #eaf6ff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Background gradient */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(circle at 10% 10%, #173357 0%, #071326 30%, #03060a 100%);
+    filter: saturate(110%);
+}
+
+/* Sparks container */
+#sparks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Stage */
+.stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 18px;
+}
+
+/* Floating card */
+.floating-card {
+    width: 100%;
+    max-width: var(--max-w);
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transform-style: preserve-3d;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    position: relative;
+}
+
+/* Avatar */
+.avatar-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 30px rgba(3, 12, 22, 0.6), 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.45s cubic-bezier(.2, .9, .3, 1), box-shadow 0.45s;
+    transform-origin: center;
+}
+
+.avatar:hover {
+    transform: translateY(-6px) scale(1.06) rotate(-2deg);
+    box-shadow: 0 24px 60px rgba(0, 168, 225, 0.18), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Verified badge */
+.verified-badge {
+    position: absolute;
+    right: calc(50% - 52px);
+    top: calc(50% + 8px);
+    transform: translate(50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #0ea5c9, #0077a3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Candidate */
+.candidate {
+    font-size: 1.5rem;
+    margin: 6px 0 6px;
+    letter-spacing: 0.2px;
+    color: #fff;
+    text-align: center;
+}
+
+.candidate-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 18px;
+    text-align: center;
+    padding: 0 6px;
+}
+
+/* Form */
+.vote-form {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.vote-form input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+    color: #eaf6ff;
+    outline: none;
+    font-size: 0.98rem;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s;
+}
+
+.vote-form input::placeholder {
+    color: rgba(234, 246, 255, 0.45);
+}
+
+.vote-form input:focus {
+    box-shadow: 0 6px 28px rgba(0, 168, 225, 0.12);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Buttons */
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 0;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-verify {
+    background: linear-gradient(180deg, #00a8e1, #0077a3);
+    color: white;
+    box-shadow: 0 8px 26px rgba(0, 168, 225, 0.12);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.btn-verify:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 46px rgba(0, 168, 225, 0.18);
+}
+
+.btn-submit {
+    background: linear-gradient(180deg, #ff9900, #e88b00);
+    color: #081019;
+    box-shadow: 0 8px 26px rgba(232, 139, 0, 0.12);
+}
+
+/* Status */
+.status-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.countdown {
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 140px;
+}
+
+.form-msg {
+    color: #9fb0c8;
+    font-size: 0.9rem;
+    text-align: right;
+    flex: 1;
+}
+
+/* Responsive */
+@media (max-width:480px) {
+    .floating-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .avatar {
+        width: 84px;
+        height: 84px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Spark styles */
+.spark {
+    position: absolute;
+    width: 2px;
+    height: 18px;
+    background: linear-gradient(to bottom, rgba(0, 168, 225, 0.95), transparent);
+    border-radius: 3px;
+    opacity: 0.95;
+    filter: blur(0.4px);
+    transform: translateY(-30vh) rotate(-10deg);
+    will-change: transform, opacity;
+    animation: sparkFall linear infinite;
+}
+
+@keyframes sparkFall {
+    0% {
+        transform: translateY(-10vh) rotate(-6deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(20deg);
+        opacity: 0;
+    }
+}
