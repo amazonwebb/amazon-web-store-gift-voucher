@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Gift Vote — Premium</title>
+
+
+    <!-- Amazon Ember (official) -->
+    <link rel="stylesheet" href="https://d1.awsstatic.com/styles/amazon-ember.css" />
+
+
+    <!-- Main stylesheet (separate file) -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Prime blue spark background -->
+    <div class="background"></div>
+    <div id="sparks" aria-hidden="true"></div>
+
+
+    <main class="stage">
+        <section class="floating-card" id="card" role="region" aria-label="Voting card">
+            <img class="logo" src="logo.png" alt="Logo" />
+            <div class="avatar-wrap">
+                <img class="avatar" src="profile.jpg" alt="Candidate photo" />
+                <div class="verified-badge" title="Verified nominee">✓</div>
+            </div>
+
+
+            <h1 class="candidate">Frank Musau</h1>
+            <p class="candidate-desc">Nominated for the Amazon Christmas 200$ Gift Voucher  — vote for the person who shared
+                the link. One verified vote per email.</p>
+
+
+            <form id="voteForm" class="vote-form" autocomplete="off">
+                <input id="voterName" type="text" placeholder="Your full name" required />
+                <input id="voterEmail" type="email" placeholder="Your email address" required />
+
+
+                <div class="controls">
+                    <button id="instagramBtn" type="button" class="btn btn-verify">Verify with Instagram</button>
+                    <button id="submitBtn" type="button" class="btn btn-submit" disabled>Submit</button>
+                </div>
+
+
+                <div class="status-row">
+                    <div id="countdown" class="countdown" aria-live="polite"></div>
+                    <div id="formMsg" class="form-msg" aria-live="polite"></div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+
+    <!-- Scripts (separate file) -->
+    <script src="app.js"></script>
+</body>
+
+</html>
