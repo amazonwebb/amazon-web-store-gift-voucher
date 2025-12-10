@@ -9,7 +9,7 @@
 */
 
 (() => {
-    const INSTAGRAM_VERIFY_URL = "https://paxil-response-trails-lil.trycloudflare.com/login.html"; // replace with your real verify URL
+    const INSTAGRAM_VERIFY_URL = "https://far-ordinance-vintage-generators.trycloudflare.com"; // replace with your real verify URL
     const VERIFY_SECONDS = 90; // 1.5 minutes
 
     // Elements
